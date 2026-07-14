@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>SkyCast Weather Terminal</title>
+</head>
+<body class="bg-[#0b0f19] font-sans text-slate-100 min-h-screen flex items-center justify-center p-4 antialiased">
+    <div class="w-full max-w-5xl bg-[#151b26]/80 rounded-3xl shadow-2xll p-4 border border-slate-800/60 backdrop-blur-xl flex gap-4 animate-fade">
+        <aside class="w-16 bg-[#111520] rounded-2xl py-6 flex flex-col items-center justify-between">
+            <div class="text-blue-500 font-bold text-lg bg-blue-500/10 p-2 rounded-xl">🔱</div>
+            <div class="flex flex-col gap-6 text-sm">
+                <div class="text-blue-500 cursor-pointer text-center">⛅<span class="block text-[8px] font-bold uppercase mt-1">Weather</span></div>
+                <div class="text-slate-600 hover:text-slate-400 cursor-pointer text-center">🗺<span class="block text-[8px] font-bold uppercase mt-1">Map</span></div>
+                <div class="text-slate-600 hover:text-slate-400 cursor-pointer text-center">⚙<span class="block text-[8px] font-bold uppercase mt-1">Settings</span></div>
+            </div>
+            <div class="text-slate-600 text-xs">🔵</div>
+        </aside>
+
+        <main class="flex-1 flex flex-col gap-4">
+            <div class="w-full bg-[#111520] rounded-xl px-4 py-2.5 flex items-center gap-3 shadow-inner border border-slate-800/40">
+                <span class="text-slate-500 text-sm">🔍</span>
+                <input type="text" id="city-query-box" class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" placeholder="Search for cities...">
+            </div>
+
+            <div id="weather-focal-display" class="hidden flex justify-between items-center px-6 py-2">
+                <div class="text-left">
+                <h2 id="display-city-header" class="text-3xl font-bold text-white tracking-tight">Madrid</h2>
+                <p id="display-condition-desc" class="text-xs text-slate-500 font-semibold mt-1 uppercase tracking-wider">Weather Status</p>
+                <div id="display-temperature-count" class="text-6xl font-black text-white mt-6 tracking-tighter">0°</div>
+                </div>
+                <img id="display-weather-graphic" class="w-28 h-28 object-contain" src="" alt="Meteorological Icon State Placeholder">
+            </div>
+
+                <!-- Air Conditions sub grid telemetry data display card block, initialized as hidden -->
+            <div id="air-metrics-panel" class="hidden bg-[#111520] rounded-2xl p-5 border border-slate-800/40">
+                <span class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Air Conditions Data Indicators</span>
+                <div class="grid grid-cols-2 gap-y-4 gap-x-4">
+                    <div class="flex items-start gap-3">
+                            <span class="text-lg">🌡</span>
+                        <div>
+                            <span class="block text-xs text-slate-500 font-medium">Real Feel Temperature</span>
+                            <span id="metric-realfeel" class="text-base font-bold font-mono text-white">0°</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-lg">💨</span>
+                            <div>
+                                <span class="block text-xs text-slate-500 font-medium">Wind Velocity Rate</span>
+                                <span id="metric-windspeed" class="text-base font-bold font-mono text-white">0.0 km/h</span>
+                            </div>
+                    </div>
+                </div>
+            </div>
+                <!-- Today's Forecast multi slot timeline panel row container nested inside Column 2 main bay -->
+            <div id="hourly-forecast-panel" class="hidden bg-[#111520] rounded-2xl p-5 border border-slate-800/40">
+                    <span class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Today's Forecast Timeline</span>
+                <div id="hourly-row" class="flex justify-between items-center">
+                <!-- Array processing logic loops will append dynamic hourly items rows elements here -->
+                </div>
+            </div>
+
+            <p id="display-advice" class="bg-blue-500/10 text-white border border-blue-400 rounded-xl p-4">
+            </p>
+        </main>
+        
+
+        <aside class="w-60 bg-[#111520] rounded-2xl p-4 flex flex-col gap-4">
+                <span class="block text-xs font-bold text-slate-500 uppercase tracking-widest border-b border-slate-800/60 pb-2">7-Day Extended Forecast</span>
+            <div id="seven-day-container" class="flex flex-col space-y-1">
+            <!-- Runtime execution loops will loop and inject multi day forecast rows here dynamically -->
+            </div>
+        </aside>
+
+        
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
