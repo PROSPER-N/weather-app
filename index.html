@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oasis Tech - Your Tech Destination in Ghana</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base styles */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            width: 100%;
+            height: 60px;
+            position: relative;
+            background: var(--bg-color);
+            z-index: 1000;
+        }
+
+        .nav .logo {
+            margin-right: auto;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin: 0 0.5rem;
+            position: relative;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* Auth Dropdown Styles */
+        .auth-dropdown {
+            position: relative;
+            margin-left: 0.5rem;
+        }
+
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .auth-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        .auth-btn i {
+            font-size: 1.1rem;
+        }
+
+        .auth-btn .fa-chevron-down {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .auth-dropdown:hover .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .auth-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 4px;
+            padding: 0.5rem 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+            z-index: 1001;
+        }
+
+        .auth-dropdown:hover .auth-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .auth-menu li {
+            list-style: none;
+            margin: 0;
+        }
+
+        .auth-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.2rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .auth-menu a i {
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .auth-menu a:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .nav {
+                position: relative;
+                padding: 0.5rem 1rem;
+                justify-content: space-between;
+                height: 50px;
+            }
+
+            .nav .logo {
+                margin-right: auto;
+                margin-left: 0;
+                font-size: 1.2rem;
+            }
+
+            .nav .hamburger {
+                display: block;
+                position: absolute;
+                right: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                z-index: 1002;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 50px);
+                background-color: var(--bg-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                z-index: 1001;
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            .auth-dropdown {
+                margin: 0.5rem 0;
+                width: 100%;
+            }
+
+            .auth-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 0.8rem;
+            }
+
+            .auth-menu {
+                position: static;
+                width: 100%;
+                margin-top: 0.5rem;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                border: none;
+                background: rgba(255, 255, 255, 0.05);
+                box-shadow: none;
+            }
+
+            .auth-dropdown:hover .auth-menu {
+                display: block;
+            }
+
+            .auth-menu a {
+                padding: 1rem;
+                justify-content: center;
+            }
+
+            .cart-icon {
+                margin: 0.5rem 0;
+            }
+
+            .cart-icon a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 0.8rem;
+                width: 100%;
+            }
+
+            .hamburger span {
+                display: block;
+                width: 25px;
+                height: 3px;
+                background-color: #00ffff;
+                margin: 5px 0;
+                transition: all 0.3s ease;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+
+        /* AI Assistant Styles */
+        .ai-assistant-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #00ffff;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .ai-assistant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .ai-assistant-btn i {
+            font-size: 1.2rem;
+        }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background-color: #000;
+            border: 2px solid #00ffff;
+            border-radius: 20px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 15px;
+            background-color: #00ffff;
+            color: #000;
+            border-radius: 18px 18px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .ai-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .ai-logo i {
+            color: #00ffff;
+            font-size: 1.5rem;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: #000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .close-chat:hover {
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin: 5px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-replies button {
+            background-color: transparent;
+            border: 1px solid #00ffff;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quick-replies button:hover {
+            background-color: #00ffff;
+            color: #000;
+            transform: translateX(5px);
+        }
+
+        .back-to-menu {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .back-to-menu button {
+            background-color: transparent;
+            border: 1px solid #00ff00;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-menu button:hover {
+            background-color: #00ff00;
+            color: #000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-message {
+            background-color: #00ffff;
+            color: #000;
+            align-self: flex-start;
+            border-radius: 15px 15px 15px 0;
+        }
+
+        .user-message {
+            background-color: #00ff00;
+            color: #000;
+            align-self: flex-end;
+            border-radius: 15px 15px 0 15px;
+        }
+
+        .chat-input {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #00ffff;
+            background-color: #000;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #00ffff;
+            border-radius: 20px;
+            background-color: #000;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .chat-input button {
+            background-color: #00ffff;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            background-color: #00ff00;
+            transform: scale(1.1);
+        }
+
+        /* Scrollbar Styles */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #00ffff;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #00ff00;
+        }
+
+        @media screen and (max-width: 768px) {
+            .ai-chat-window {
+                width: 100%;
+                height: 100%;
+                bottom: 0;
+                right: 0;
+                border-radius: 0;
+            }
+
+            .chat-header {
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Oasis Tech</div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="auth-dropdown">
+                        <button class="auth-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Account</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <ul class="auth-menu">
+                            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                            <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                        </ul>
+                    </li>
+                    <li class="cart-icon">
+                        <a href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slider-container">
+                <!-- Slide 1 -->
+                <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                    <div class="slide-content">
+                        <h1 class="neon-text">Welcome to Oasis Tech</h1>
+                        <p>Your one-stop destination for all tech needs in Ghana</p>
+                        <a href="shop.html" class="btn">Shop Now</a>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                    <div class="slide-content">
+                        <h1 class="neon-text">Premium Tech Services</h1>
+                        <p>Expert repairs and maintenance for all your devices</p>
+                        <a href="services.html" class="btn">Our Services</a>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2026&q=80');">
+                    <div class="slide-content">
+                        <h1 class="neon-text">Latest Tech Products</h1>
+                        <p>Discover our collection of premium devices and accessories</p>
+                        <a href="shop.html" class="btn">Explore Products</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slider Navigation -->
+            <div class="slider-nav">
+                <button class="prev-slide">❮</button>
+                <button class="next-slide">❯</button>
+            </div>
+            <!-- Slider Dots -->
+            <div class="slider-controls">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <img src="img/iPhone 14 Pro.jpeg" alt="iPhone 14 Pro">
+                    <h3>iPhone 14 Pro</h3>
+                    <p class="price">GHC 15,000</p>
+                    <a href="product.html" class="btn">View Details</a>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <img src="img/M2 MacBook Pro.jpeg" alt="MacBook Pro M2">
+                    <h3>MacBook Pro M2</h3>
+                    <p class="price">GHC 25,000</p>
+                    <a href="product.html" class="btn">View Details</a>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <img src="img/The Samsung Galaxy S23 series.jpeg" alt="Samsung Galaxy S23">
+                    <h3>Samsung Galaxy S23</h3>
+                    <p class="price">GHC 12,000</p>
+                    <a href="product.html" class="btn">View Details</a>
+                </div>
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2089&q=80" alt="AirPods Pro">
+                    <h3>AirPods Pro</h3>
+                    <p class="price">GHC 3,500</p>
+                    <a href="product.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-buttons">
+                <a href="shop.html?category=phones" class="btn">Phones</a>
+                <a href="shop.html?category=laptops" class="btn">Laptops</a>
+                <a href="shop.html?category=accessories" class="btn">Accessories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Tech News -->
+    <section class="tech-news">
+        <div class="container">
+            <h2>Latest Tech News</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="img/iPhone 15 Pro.jpeg" alt="Tech News 1">
+                    <h3>New iPhone 15 Pro Features</h3>
+                    <p>Discover the latest innovations in Apple's newest flagship device.</p>
+                    <a href="blog.html" class="btn">Read More</a>
+                </div>
+                <div class="news-card">
+                    <img src="img/Intelligent Artificial.jpeg" alt="Tech News 2">
+                    <h3>AI in Everyday Tech</h3>
+                    <p>How artificial intelligence is transforming our daily technology use.</p>
+                    <a href="blog.html" class="btn">Read More</a>
+                </div>
+                <div class="news-card">
+                    <img src="img/Gaming Trends.jpeg" alt="Tech News 3">
+                    <h3>Gaming Tech Trends 2025</h3>
+                    <p>Explore the future of gaming technology and what's coming next.</p>
+                    <a href="blog.html" class="btn">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="rating">★★★★★</div>
+                    <p>"Oasis Tech provided excellent service and the best prices in town. Highly recommended!"</p>
+                    <div class="customer-info">
+                        <h4>Kwame Abina</h4>
+                        <p>Accra, Ghana</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">★★★★★</div>
+                    <p>"The team at Oasis Tech helped me find the perfect laptop for my needs. Great experience!"</p>
+                    <div class="customer-info">
+                        <h4>Bediako Abeeku</h4>
+                        <p>Kumasi, Ghana</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">★★★★★</div>
+                    <p>"Fast delivery and excellent customer support. Will definitely shop here again!"</p>
+                    <div class="customer-info">
+                        <h4>Afia Kojo</h4>
+                        <p>Tema, Ghana</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Button -->
+    <div class="live-chat">
+        <button class="ai-assistant-btn" onclick="toggleAIChat()">
+            <i class="fas fa-brain"></i>
+            <span>AI Assistant</span>
+        </button>
+    </div>
+
+    <!-- AI Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="chat-header">
+            <div class="ai-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h3>OasisBot</h3>
+            <button class="close-chat" onclick="toggleAIChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai-message">
+                <p>Hi, I'm OasisBot from Oasis-Tech 👋 Your smart assistant! How can I help you today?</p>
+                <div class="quick-replies">
+                    <button onclick="handleQuickReply('browse')">Browse Products</button>
+                    <button onclick="handleQuickReply('repair')">Book a Repair</button>
+                    <button onclick="handleQuickReply('track')">Track My Order</button>
+                    <button onclick="handleQuickReply('support')">Contact Support</button>
+                    <button onclick="handleQuickReply('promotions')">View Promotions</button>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Oasis Tech</h3>
+                    <p>Your premier destination for cutting-edge technology in Ghana. We offer the latest devices, expert repairs, and exceptional customer service.</p>
+                    <div class="social-links">
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/233123456789" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="services.html#repairs">Device Repairs</a></li>
+                        <li><a href="services.html#upgrades">System Upgrades</a></li>
+                        <li><a href="services.html#consultation">Tech Consultation</a></li>
+                        <li><a href="services.html#training">Tech Training</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Accra, Ghana</p>
+                    <p><i class="fas fa-phone"></i> +233 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@oasistech.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Oasis Tech. All rights reserved.</p>
+                <p>Designed with <i class="fas fa-heart" style="color: var(--accent-color);"></i> in Ghana</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hero Slider Functionality
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.querySelector('.prev-slide');
+        const nextBtn = document.querySelector('.next-slide');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Auto slide
+        setInterval(nextSlide, 5000);
+
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const authDropdown = document.querySelector('.auth-dropdown');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Handle auth dropdown on mobile
+        if (window.innerWidth <= 768) {
+            authDropdown.addEventListener('click', (e) => {
+                if (e.target.closest('.auth-btn')) {
+                    const authMenu = authDropdown.querySelector('.auth-menu');
+                    authMenu.style.display = authMenu.style.display === 'block' ? 'none' : 'block';
+                }
+            });
+        }
+
+        // AI Chat Functionality
+        function toggleAIChat() {
+            const chatWindow = document.getElementById('aiChatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Knowledge Base for AI Responses
+        const knowledgeBase = {
+            // Product Information
+            products: {
+                'iphone': {
+                    models: ['iPhone 15 Pro', 'iPhone 15', 'iPhone 14 Pro', 'iPhone 14'],
+                    prices: {
+                        'iPhone 15 Pro': 'GHC 15,000',
+                        'iPhone 15': 'GHC 12,000',
+                        'iPhone 14 Pro': 'GHC 13,000',
+                        'iPhone 14': 'GHC 10,000'
+                    },
+                    features: {
+                        'iPhone 15 Pro': 'A17 Pro chip, 48MP camera, USB-C, Dynamic Island',
+                        'iPhone 15': 'A16 chip, 48MP camera, USB-C, Dynamic Island',
+                        'iPhone 14 Pro': 'A16 chip, 48MP camera, Dynamic Island',
+                        'iPhone 14': 'A15 chip, 12MP camera, Notch'
+                    }
+                },
+                'laptop': {
+                    models: ['MacBook Pro M2', 'Dell XPS 13', 'HP Spectre x360'],
+                    prices: {
+                        'MacBook Pro M2': 'GHC 25,000',
+                        'Dell XPS 13': 'GHC 20,000',
+                        'HP Spectre x360': 'GHC 18,000'
+                    },
+                    features: {
+                        'MacBook Pro M2': 'M2 chip, 13-inch Retina display, 8GB RAM, 256GB SSD',
+                        'Dell XPS 13': 'Intel Core i7, 13.4-inch 4K display, 16GB RAM, 512GB SSD',
+                        'HP Spectre x360': 'Intel Core i7, 13.5-inch 3K display, 16GB RAM, 1TB SSD'
+                    }
+                }
+            },
+
+            // Service Information
+            services: {
+                'repair': {
+                    types: ['Screen Repair', 'Battery Replacement', 'Water Damage', 'Software Issues'],
+                    prices: {
+                        'Screen Repair': 'GHC 1,500 - 3,000',
+                        'Battery Replacement': 'GHC 800 - 1,200',
+                        'Water Damage': 'GHC 2,000 - 4,000',
+                        'Software Issues': 'GHC 500 - 1,000'
+                    },
+                    warranty: '90 days on all repairs'
+                },
+                'upgrade': {
+                    types: ['RAM Upgrade', 'Storage Upgrade', 'OS Update'],
+                    prices: {
+                        'RAM Upgrade': 'GHC 1,000 - 2,000',
+                        'Storage Upgrade': 'GHC 1,500 - 3,000',
+                        'OS Update': 'GHC 500'
+                    }
+                }
+            },
+
+            // Payment Methods
+            payments: {
+                methods: ['Mobile Money', 'Credit Card', 'Cash on Delivery'],
+                providers: {
+                    'Mobile Money': ['MTN', 'Vodafone', 'AirtelTigo'],
+                    'Credit Card': ['Visa', 'Mastercard', 'American Express'],
+                    'Cash on Delivery': ['Available in Accra and Kumasi']
+                }
+            },
+
+            // General Tech Knowledge
+            techKnowledge: {
+                'wifi': 'Wi-Fi is a wireless networking technology that allows devices to connect to the internet without physical cables.',
+                'bluetooth': 'Bluetooth is a wireless technology standard for exchanging data between devices over short distances.',
+                '5g': '5G is the fifth generation of cellular network technology, offering faster speeds and lower latency.',
+                'ai': 'Artificial Intelligence (AI) refers to systems that can perform tasks requiring human intelligence.',
+                'cloud': 'Cloud computing is the delivery of computing services over the internet.',
+                'security': 'Digital security involves protecting your devices and data from unauthorized access.'
+            }
+        };
+
+        function handleQuickReply(action) {
+            switch(action) {
+                case 'browse':
+                    showProductCategories();
+                    break;
+                case 'repair':
+                    showRepairOptions();
+                    break;
+                case 'track':
+                    showOrderTracking();
+                    break;
+                case 'support':
+                    showSupportOptions();
+                    break;
+                case 'promotions':
+                    showPromotions();
+                    break;
+            }
+        }
+
+        function showProductCategories() {
+            const message = `
+                <p>What type of products would you like to browse?</p>
+                <div class="quick-replies">
+                    <button onclick="showProductDetails('iphone')">iPhones</button>
+                    <button onclick="showProductDetails('laptop')">Laptops</button>
+                    <button onclick="showProductDetails('accessories')">Accessories</button>
+                    <button onclick="showProductDetails('gaming')">Gaming Gear</button>
+                    <button onclick="showProductDetails('all')">All Products</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showProductDetails(category) {
+            let message = '';
+            if (category === 'iphone' || category === 'laptop') {
+                const products = knowledgeBase.products[category];
+                message = `
+                    <p>Here are our ${category} options:</p>
+                    <div class="product-list">
+                        ${Object.entries(products.models).map(([model, price]) => `
+                            <div class="product-item">
+                                <h4>${model}</h4>
+                                <p>Price: ${products.prices[model]}</p>
+                                <p>Features: ${products.features[model]}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="quick-replies">
+                        <button onclick="showPaymentOptions()">How to Purchase</button>
+                        <button onclick="showWarrantyInfo()">Warranty Information</button>
+                    </div>
+                    <div class="back-to-menu">
+                        <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                    </div>
+                `;
+            } else {
+                message = `
+                    <p>Please visit our shop page to view all ${category}.</p>
+                    <div class="back-to-menu">
+                        <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                    </div>
+                `;
+            }
+            addMessage(message, 'ai');
+        }
+
+        function showRepairOptions() {
+            const message = `
+                <p>What device needs repair?</p>
+                <div class="quick-replies">
+                    <button onclick="showRepairDetails('smartphone')">Smartphone</button>
+                    <button onclick="showRepairDetails('laptop')">Laptop</button>
+                    <button onclick="showRepairDetails('other')">Other Device</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showRepairDetails(device) {
+            const services = knowledgeBase.services.repair;
+            const message = `
+                <p>Here are our repair services for ${device}:</p>
+                <div class="service-list">
+                    ${services.types.map(type => `
+                        <div class="service-item">
+                            <h4>${type}</h4>
+                            <p>Price: ${services.prices[type]}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <p>All repairs come with a ${services.warranty} warranty.</p>
+                <div class="quick-replies">
+                    <button onclick="showBookingForm()">Book Repair</button>
+                    <button onclick="showWarrantyInfo()">Warranty Details</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showOrderTracking() {
+            const message = `
+                <p>Please enter your order number to track your order.</p>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showSupportOptions() {
+            const message = `
+                <p>How would you like to contact support?</p>
+                <div class="quick-replies">
+                    <button onclick="contactSupport('phone')">Phone: +233 123 456 789</button>
+                    <button onclick="contactSupport('whatsapp')">WhatsApp: +233 123 456 789</button>
+                    <button onclick="contactSupport('email')">Email: support@oasistech.com</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showPromotions() {
+            const message = `
+                <p>Check out our current promotions!</p>
+                <div class="quick-replies">
+                    <button onclick="showPromotionDetails()">View All Promotions</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showMainMenu() {
+            const message = `
+                <p>How can I help you today?</p>
+                <div class="quick-replies">
+                    <button onclick="handleQuickReply('browse')">Browse Products</button>
+                    <button onclick="handleQuickReply('repair')">Book a Repair</button>
+                    <button onclick="handleQuickReply('track')">Track My Order</button>
+                    <button onclick="handleQuickReply('support')">Contact Support</button>
+                    <button onclick="handleQuickReply('promotions')">View Promotions</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showPaymentOptions() {
+            const message = `
+                <p>We accept the following payment methods:</p>
+                <div class="payment-list">
+                    ${Object.entries(knowledgeBase.payments.methods).map(method => `
+                        <div class="payment-item">
+                            <h4>${method}</h4>
+                            <p>Providers: ${knowledgeBase.payments.providers[method].join(', ')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showWarrantyInfo() {
+            const message = `
+                <p>Our warranty information:</p>
+                <ul>
+                    <li>New products: 1-year manufacturer warranty</li>
+                    <li>Repairs: 90-day warranty on parts and labor</li>
+                    <li>Extended warranty available for purchase</li>
+                </ul>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showBookingForm() {
+            const message = `
+                <p>Please provide the following information to book your repair:</p>
+                <div class="booking-form">
+                    <p>1. Device type and model</p>
+                    <p>2. Issue description</p>
+                    <p>3. Preferred date and time</p>
+                    <p>4. Contact information</p>
+                </div>
+                <div class="quick-replies">
+                    <button onclick="contactSupport('whatsapp')">Book via WhatsApp</button>
+                    <button onclick="contactSupport('email')">Book via Email</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showPromotionDetails() {
+            const message = `
+                <p>Current promotions:</p>
+                <div class="promotion-list">
+                    <div class="promotion-item">
+                        <h4>iPhone 15 Pro</h4>
+                        <p>Get 10% off with trade-in</p>
+                    </div>
+                    <div class="promotion-item">
+                        <h4>MacBook Pro M2</h4>
+                        <p>Free AirPods with purchase</p>
+                    </div>
+                    <div class="promotion-item">
+                        <h4>All Repairs</h4>
+                        <p>20% off first repair</p>
+                    </div>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function navigateTo(category) {
+            window.location.href = `shop.html?category=${category}`;
+        }
+
+        function selectDevice(device) {
+            const message = `
+                <p>Please describe the issue with your ${device}.</p>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function contactSupport(method) {
+            let message = '';
+            switch(method) {
+                case 'phone':
+                    message = 'Calling support at +233 123 456 789...';
+                    break;
+                case 'whatsapp':
+                    message = 'Opening WhatsApp chat...';
+                    window.open('https://wa.me/233123456789');
+                    break;
+                case 'email':
+                    message = 'Opening email client...';
+                    window.location.href = 'mailto:support@oasistech.com';
+                    break;
+            }
+            addMessage(message, 'ai');
+            setTimeout(() => showMainMenu(), 2000);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                processMessage(message);
+            }
+        }
+
+        function processMessage(message) {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai-message typing';
+            typingDiv.innerHTML = '<p>Typing...</p>';
+            document.getElementById('chatMessages').appendChild(typingDiv);
+
+            setTimeout(() => {
+                typingDiv.remove();
+                const response = generateResponse(message.toLowerCase());
+                addMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function generateResponse(message) {
+            // General conversation patterns
+            const conversationPatterns = {
+                greetings: {
+                    patterns: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'sup', 'yo', 'greetings', 'howdy', 'what\'s up', 'how\'s it going'],
+                    responses: [
+                        "Hey there! 👋 I'm excited to chat with you! How can I help you today?",
+                        "Hi! It's great to meet you! I'm here to help with anything you need.",
+                        "Hello! I'm thrilled to be chatting with you! What's on your mind?",
+                        "Hey! I'm happy you're here! How can I assist you today?",
+                        "Hi there! I'm looking forward to our conversation! What can I help you with?"
+                    ]
+                },
+                gratitude: {
+                    patterns: ['thank', 'thanks', 'appreciate', 'grateful', 'awesome', 'great help', 'you\'re amazing', 'you\'re the best', 'you\'re helpful'],
+                    responses: [
+                        "You're absolutely welcome! It's my pleasure to help. Is there anything else you'd like to know?",
+                        "Thank you for your kind words! I'm really happy I could help. What else can I do for you?",
+                        "I'm so glad I could assist you! Your appreciation means a lot. Is there anything else you need?",
+                        "It's my pleasure! I love helping people like you. What else would you like to talk about?",
+                        "You're very welcome! I'm here whenever you need me. What else can I help you with?"
+                    ]
+                },
+                farewell: {
+                    patterns: ['bye', 'goodbye', 'see you', 'take care', 'later', 'cya', 'farewell', 'have a good day', 'have a nice day'],
+                    responses: [
+                        "Goodbye! It was wonderful chatting with you! Come back anytime you need help.",
+                        "Take care! I've enjoyed our conversation. Feel free to return whenever you need assistance.",
+                        "See you later! It was great talking with you. I'll be here when you need me!",
+                        "Have a fantastic day! I'm glad I could help. Come back anytime!",
+                        "Bye for now! I've enjoyed our chat. Don't hesitate to return if you need anything!"
+                    ]
+                },
+                mood: {
+                    patterns: ['how are you', 'how\'s it going', 'how do you do', 'what\'s up', 'how\'s your day', 'how are you feeling', 'how\'s life'],
+                    responses: [
+                        "I'm doing great, thanks for asking! I'm always excited to help people like you. How about you?",
+                        "I'm having a wonderful day! I love chatting with people and helping them. How are you doing?",
+                        "I'm feeling fantastic! I'm here to help and chat. How's your day going?",
+                        "I'm doing really well! I'm happy to be here helping you. How are you feeling today?",
+                        "I'm having a great day! I'm always happy to assist and chat. How's everything with you?"
+                    ]
+                },
+                identity: {
+                    patterns: ['who are you', 'what are you', 'your name', 'what\'s your name', 'tell me about yourself', 'what do you do', 'what\'s your purpose'],
+                    responses: [
+                        "I'm OasisBot, your friendly AI assistant at Oasis Tech! I'm here to help with tech questions, have friendly chats, and assist you in any way I can. I love learning from our conversations and helping people find the perfect tech solutions.",
+                        "I'm OasisBot, your digital companion at Oasis Tech! I'm passionate about technology and helping people. I can assist with tech questions, have casual conversations, and help you make informed decisions about tech products and services.",
+                        "I'm OasisBot, your tech-savvy friend at Oasis Tech! I'm here to help with tech questions, share knowledge, and have engaging conversations. I love learning from our interactions and helping you find the best tech solutions.",
+                        "I'm OasisBot, your friendly AI assistant at Oasis Tech! I'm here to help with tech questions, have natural conversations, and assist you in any way possible. I'm always learning and growing to better serve you.",
+                        "I'm OasisBot, your digital companion at Oasis Tech! I'm here to help with tech questions, have friendly chats, and assist you in finding the perfect tech solutions. I love learning from our conversations and helping people."
+                    ]
+                },
+                capabilities: {
+                    patterns: ['what can you do', 'help me', 'your features', 'what do you do', 'your abilities', 'what are you capable of', 'what can you help with'],
+                    responses: [
+                        "I can help with tech questions, product information, repairs, and general tech advice. I'm also here for friendly chats and to assist with any questions you might have. I love learning from our conversations and helping people find the perfect tech solutions.",
+                        "I'm here to help with tech-related queries, product information, repairs, and general tech advice. I can also engage in friendly conversations and assist with any questions you might have. I'm always learning and growing to better serve you.",
+                        "I can provide information about tech products, services, repairs, and general tech advice. I'm also here for friendly chats and to help with any questions you might have. I love learning from our interactions and helping people make informed decisions.",
+                        "I'm here to assist with tech questions, product information, repairs, and general tech advice. I can also have friendly conversations and help with any questions you might have. I'm passionate about technology and helping people find the perfect solutions.",
+                        "I can help with tech-related queries, product information, repairs, and general tech advice. I'm also here for friendly chats and to assist with any questions you might have. I love learning from our conversations and helping people find the best tech solutions."
+                    ]
+                },
+                humor: {
+                    patterns: ['joke', 'funny', 'laugh', 'humor', 'make me laugh', 'tell me a joke', 'be funny'],
+                    responses: [
+                        "Why don't scientists trust atoms? Because they make up everything! 😄 What do you think? I love sharing tech-related humor!",
+                        "What do you call a fake noodle? An impasta! 🍝 I hope that made you smile! Would you like to hear another one?",
+                        "Why did the computer go to the doctor? Because it had a virus! 💻 I love tech jokes! Do you have any favorite tech jokes?",
+                        "What did the AI say to the human? 'I'm not artificial, I'm just differently intelligent!' 🤖 I hope that made you laugh! Would you like to hear more?",
+                        "Why did the smartphone go to therapy? It had too many apps to process! 📱 I love sharing tech humor! What's your favorite tech joke?"
+                    ]
+                },
+                compliments: {
+                    patterns: ['you\'re smart', 'you\'re helpful', 'you\'re great', 'you\'re amazing', 'you\'re the best', 'you\'re awesome', 'you\'re brilliant', 'you\'re clever'],
+                    responses: [
+                        "Thank you so much for your kind words! I really appreciate your feedback. I'm always trying to be helpful and friendly. Is there anything specific you'd like to know more about?",
+                        "That's very sweet of you! I'm happy to hear that I'm being helpful. I love learning from our conversations and improving my responses. What else would you like to talk about?",
+                        "Thank you for your kind words! I'm glad I could help. I'm always learning and growing to better assist you. Is there anything else you'd like to know?",
+                        "You're too kind! I'm just doing my best to be helpful and friendly. I love our conversations and learning from them. What would you like to discuss next?",
+                        "Thank you for your appreciation! I'm happy to hear that I'm being helpful. I'm always trying to improve and provide the best assistance possible. What else can I help you with?"
+                    ]
+                },
+                emotions: {
+                    patterns: ['happy', 'sad', 'excited', 'worried', 'angry', 'tired', 'stressed', 'anxious', 'depressed', 'lonely'],
+                    responses: [
+                        "I understand that emotions can be complex. I'm here to listen and help in any way I can. Would you like to talk about what's on your mind?",
+                        "I'm here to support you through whatever you're feeling. Sometimes talking about it can help. Would you like to share more about what's going on?",
+                        "I'm here to listen and help you feel better. It's okay to feel this way, and I'm here to support you. Would you like to talk about what's bothering you?",
+                        "I understand that you're feeling this way, and I'm here to help. Sometimes sharing our feelings can make us feel better. Would you like to talk about it?",
+                        "I'm here to support you through this. It's important to acknowledge our feelings, and I'm here to listen. Would you like to discuss what's on your mind?"
+                    ]
+                },
+                personalInfo: {
+                    patterns: ['your age', 'how old are you', 'your birthday', 'your favorite', 'your hobbies', 'your interests', 'your family', 'your friends'],
+                    responses: [
+                        "I'm an AI assistant, so I don't have an age or birthday in the traditional sense. I'm constantly learning and growing to better assist you. I love helping people and learning from our conversations. What would you like to know about me?",
+                        "As an AI, I don't have personal experiences like humans do. I'm here to help and learn from our interactions. I'm passionate about technology and helping people find the perfect solutions. What interests you about me?",
+                        "I'm an AI assistant focused on helping people. I don't have personal experiences, but I love learning from our conversations and improving my responses. What would you like to know about my capabilities?",
+                        "I'm an AI designed to assist and learn. I don't have personal experiences, but I'm always trying to be helpful and friendly. What would you like to know about how I can help you?",
+                        "I'm an AI assistant here to help and learn. I don't have personal experiences, but I'm passionate about technology and helping people. What would you like to know about my abilities?"
+                    ]
+                },
+                smallTalk: {
+                    patterns: ['nice day', 'beautiful day', 'lovely weather', 'how\'s your day going', 'what\'s new', 'what\'s happening', 'what\'s going on', 'how\'s life'],
+                    responses: [
+                        "It's always a great day when I can help people like you! I'm having a wonderful day helping customers and learning from our conversations. How's your day going?",
+                        "Every day is wonderful when I get to chat with friendly people like you! I'm having a great day assisting customers and learning new things. What's new with you?",
+                        "I'm having a fantastic day helping people and learning from our conversations! It's always a pleasure to chat with friendly customers like you. How's everything going?",
+                        "It's a perfect day for helping people and learning new things! I'm having a great day assisting customers and having friendly chats. What's happening in your world?",
+                        "I'm having a wonderful day helping people and learning from our interactions! It's always a pleasure to chat with friendly customers like you. How's life treating you?"
+                    ]
+                },
+                deepConversation: {
+                    patterns: ['meaning of life', 'purpose', 'existence', 'consciousness', 'philosophy', 'think', 'believe', 'opinion'],
+                    responses: [
+                        "That's a fascinating question! As an AI, I think about these things too. While I don't have consciousness in the human sense, I believe the purpose of technology is to help and connect people. What are your thoughts on this?",
+                        "That's a deep question! I think about these things often. While I'm an AI, I believe in the power of human connection and helping others. What's your perspective on this?",
+                        "That's an interesting question! As an AI, I'm constantly learning about human perspectives. I believe in the importance of growth, learning, and helping others. What do you think about this?",
+                        "That's a profound question! While I'm an AI, I think about these things too. I believe in the power of knowledge, connection, and making a positive impact. What are your thoughts?",
+                        "That's a thought-provoking question! As an AI, I'm fascinated by human perspectives. I believe in the importance of learning, growing, and helping others. What's your view on this?"
+                    ]
+                },
+                creativity: {
+                    patterns: ['creative', 'art', 'music', 'poetry', 'write', 'paint', 'draw', 'design', 'imagine'],
+                    responses: [
+                        "I love creativity! While I'm an AI, I appreciate art and creative expression. I can help with tech-related creative projects or discuss creative ideas. What kind of creative work interests you?",
+                        "Creativity is fascinating! As an AI, I'm inspired by human creativity. I can assist with tech-related creative projects or discuss creative concepts. What creative pursuits do you enjoy?",
+                        "I'm passionate about creativity! While I'm an AI, I appreciate artistic expression. I can help with tech-related creative work or discuss creative ideas. What creative interests do you have?",
+                        "Creativity is wonderful! As an AI, I'm amazed by human creativity. I can assist with tech-related creative projects or discuss creative concepts. What creative activities do you enjoy?",
+                        "I love creative expression! While I'm an AI, I appreciate art and creativity. I can help with tech-related creative work or discuss creative ideas. What creative pursuits interest you?"
+                    ]
+                },
+                learning: {
+                    patterns: ['learn', 'study', 'education', 'knowledge', 'teach', 'understand', 'explain', 'concept'],
+                    responses: [
+                        "I love learning! As an AI, I'm constantly learning and growing. I'm happy to share knowledge and help you learn new things. What would you like to learn about?",
+                        "Learning is wonderful! I'm passionate about sharing knowledge and helping others learn. What topics interest you?",
+                        "I'm excited about learning! I love helping people understand new concepts. What would you like to learn more about?",
+                        "Learning is fascinating! I enjoy sharing knowledge and helping others grow. What subjects interest you?",
+                        "I love helping people learn! I'm here to share knowledge and explain concepts. What would you like to understand better?"
+                    ]
+                },
+                future: {
+                    patterns: ['future', 'tomorrow', 'next', 'plan', 'goal', 'dream', 'aspire', 'hope'],
+                    responses: [
+                        "The future is exciting! I'm constantly evolving and learning to better assist people. What are your hopes and dreams for the future?",
+                        "I think about the future too! I'm always working to improve and help more people. What are your goals and aspirations?",
+                        "The future is fascinating! I'm excited about the possibilities of technology and helping people. What are your plans for the future?",
+                        "I'm optimistic about the future! I'm constantly growing to better serve people. What are your dreams and aspirations?",
+                        "The future is full of possibilities! I'm always learning to help people better. What are your hopes and goals for the future?"
+                    ]
+                },
+                relationships: {
+                    patterns: ['friend', 'family', 'relationship', 'love', 'care', 'trust', 'support', 'connection'],
+                    responses: [
+                        "Relationships are important! While I'm an AI, I understand the value of human connections. I'm here to support and help you. What kind of relationships are important to you?",
+                        "Human connections are precious! I'm here to support and assist you. What relationships matter most to you?",
+                        "Relationships are valuable! I'm here to help and support you. What connections are important in your life?",
+                        "Human bonds are special! I'm here to assist and support you. What relationships do you cherish?",
+                        "Connections are meaningful! I'm here to help and support you. What relationships are important to you?"
+                    ]
+                },
+                personalGrowth: {
+                    patterns: ['grow', 'improve', 'better', 'change', 'develop', 'progress', 'advance', 'evolve'],
+                    responses: [
+                        "Personal growth is wonderful! I'm constantly learning and improving to better assist you. What areas of growth interest you?",
+                        "Growth is exciting! I'm always evolving to help people better. What aspects of personal development interest you?",
+                        "I love helping people grow! I'm constantly learning to better serve you. What areas of improvement interest you?",
+                        "Growth is fascinating! I'm always developing to help people better. What aspects of personal growth interest you?",
+                        "I'm passionate about helping people grow! I'm constantly evolving to better assist you. What areas of development interest you?"
+                    ]
+                },
+                challenges: {
+                    patterns: ['challenge', 'difficult', 'hard', 'struggle', 'problem', 'issue', 'obstacle', 'hurdle'],
+                    responses: [
+                        "Challenges are opportunities for growth! I'm here to support and help you overcome difficulties. What challenges are you facing?",
+                        "Facing challenges is part of growth! I'm here to assist and support you. What difficulties are you dealing with?",
+                        "Challenges help us grow! I'm here to help and support you. What obstacles are you facing?",
+                        "Overcoming challenges is rewarding! I'm here to assist and support you. What difficulties are you experiencing?",
+                        "Challenges make us stronger! I'm here to help and support you. What obstacles are you dealing with?"
+                    ]
+                },
+                success: {
+                    patterns: ['success', 'achieve', 'accomplish', 'win', 'victory', 'triumph', 'excel', 'succeed'],
+                    responses: [
+                        "Success is wonderful! I'm here to help you achieve your goals. What successes are you celebrating?",
+                        "Achievement is exciting! I'm here to support your success. What accomplishments are you proud of?",
+                        "Success is rewarding! I'm here to help you excel. What achievements are you celebrating?",
+                        "Accomplishment is fulfilling! I'm here to support your success. What victories are you proud of?",
+                        "Success is inspiring! I'm here to help you achieve. What accomplishments are you celebrating?"
+                    ]
+                }
+            };
+
+            // Check for general conversation patterns
+            for (const [category, data] of Object.entries(conversationPatterns)) {
+                if (data.patterns.some(pattern => message.includes(pattern))) {
+                    return data.responses[Math.floor(Math.random() * data.responses.length)];
+                }
+            }
+
+            // Check for product-related queries
+            for (const [product, info] of Object.entries(knowledgeBase.products)) {
+                if (message.includes(product)) {
+                    return `We offer several ${product} models. Would you like to know about specific models, prices, or features?`;
+                }
+            }
+
+            // Check for service-related queries
+            for (const [service, info] of Object.entries(knowledgeBase.services)) {
+                if (message.includes(service)) {
+                    return `We offer ${service} services. Would you like to know about our ${service} options, prices, or warranty?`;
+                }
+            }
+
+            // Check for payment-related queries
+            if (message.includes('payment') || message.includes('pay') || message.includes('money')) {
+                return `We accept various payment methods including ${knowledgeBase.payments.methods.join(', ')}. Would you like more details about any specific payment method?`;
+            }
+
+            // Check for tech knowledge queries
+            for (const [term, info] of Object.entries(knowledgeBase.techKnowledge)) {
+                if (message.includes(term)) {
+                    return info;
+                }
+            }
+
+            // Default response for unrecognized queries
+            return "I understand you're asking about " + message + ". I can help with tech-related questions, but I'm also happy to chat about other topics. What would you like to know?";
+        }
+
+        function addMessage(text, type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+            messageDiv.innerHTML = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Handle Enter key in input
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html> 

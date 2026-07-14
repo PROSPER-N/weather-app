@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Oasis Tech</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base styles */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            width: 100%;
+            height: 60px;
+            position: relative;
+        }
+
+        .nav .logo {
+            margin-right: auto;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0 1rem;
+        }
+
+        .hamburger {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .nav {
+                position: relative;
+                padding: 0.5rem 1rem;
+                justify-content: space-between;
+                height: 50px;
+            }
+
+            .nav .logo {
+                margin-right: auto;
+                margin-left: 0;
+                font-size: 1.2rem;
+            }
+
+            .nav .hamburger {
+                display: block;
+                position: absolute;
+                right: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                background-color: #000000;
+                padding: 20px;
+                flex-direction: column;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger span {
+                display: block;
+                width: 25px;
+                height: 3px;
+                background-color: #00ffff;
+                margin: 5px 0;
+                transition: all 0.3s ease;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Oasis Tech</div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cart-icon">
+                        <a href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Shop Content -->
+    <section class="shop-page">
+        <div class="container">
+            <h1>Our Products</h1>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-section">
+                    <h3>Price Range</h3>
+                    <select class="filter-select">
+                        <option value="all">All Prices</option>
+                        <option value="0-5000">Under GHC 5,000</option>
+                        <option value="5000-10000">GHC 5,000 - 10,000</option>
+                        <option value="10000-20000">GHC 10,000 - 20,000</option>
+                        <option value="20000+">Over GHC 20,000</option>
+                    </select>
+                </div>
+                <div class="filter-section">
+                    <h3>Category</h3>
+                    <select class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="phones">Phones</option>
+                        <option value="laptops">Laptops</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="filter-section">
+                    <h3>Brand</h3>
+                    <select class="filter-select">
+                        <option value="all">All Brands</option>
+                        <option value="apple">Apple</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="hp">HP</option>
+                        <option value="dell">Dell</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Smartphones Section -->
+            <div class="product-category">
+                <h2>Smartphones</h2>
+                <div class="product-grid">
+                    <div class="product-card" data-product-id="iphone14pro">
+                        <img src="img/iPhone 14 Pro.jpeg" alt="iPhone 14 Pro">
+                        <h3>iPhone 14 Pro</h3>
+                        <p class="price">GHC 15,000</p>
+                        <p class="brand">Apple</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('iphone14pro')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="macbookprom2">
+                        <img src="img/M2 MacBook Pro.jpeg" alt="MacBook Pro M2">
+                        <h3>MacBook Pro M2</h3>
+                        <p class="price">GHC 25,000</p>
+                        <p class="brand">Apple</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('macbookprom2')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="samsungs23">
+                        <img src="img/The Samsung Galaxy S23 series.jpeg" alt="Samsung Galaxy S23">
+                        <h3>Samsung Galaxy S23</h3>
+                        <p class="price">GHC 12,000</p>
+                        <p class="brand">Samsung</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('samsungs23')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="airpodspro">
+                        <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2089&q=80" alt="AirPods Pro">
+                        <h3>AirPods Pro</h3>
+                        <p class="price">GHC 3,500</p>
+                        <p class="brand">Apple</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('airpodspro')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="xiaomi13pro">
+                        <img src="img/Xiaomi 13.jpeg" alt="Xiaomi 13 Pro">
+                        <h3>Xiaomi 13 Pro</h3>
+                        <p class="price">GHC 7,999</p>
+                        <p class="brand">Xiaomi</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('xiaomi13pro')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="tecnocamon20">
+                        <img src="img/Tecno Camon 20.jpeg" alt="Tecno Camon 20">
+                        <h3>Tecno Camon 20</h3>
+                        <p class="price">GHC 2,499</p>
+                        <p class="brand">Tecno</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('tecnocamon20')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="infinixnote30">
+                        <img src="img/Infinix Note 30.jpeg" alt="Infinix Note 30">
+                        <h3>Infinix Note 30</h3>
+                        <p class="price">GHC 2,999</p>
+                        <p class="brand">Infinix</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('infinixnote30')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="redminote12">
+                        <img src="img/Redmi Note 12.jpeg" alt="Redmi Note 12">
+                        <h3>Redmi Note 12</h3>
+                        <p class="price">GHC 3,499</p>
+                        <p class="brand">Xiaomi</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('redminote12')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laptops Section -->
+            <div class="product-category">
+                <h2>Laptops</h2>
+                <div class="product-grid">
+                    <div class="product-card" data-product-id="macbookprom2laptop">
+                        <img src="img/M2 MacBook Pro.jpeg" alt="MacBook Pro M2">
+                        <h3>MacBook Pro M2</h3>
+                        <p class="price">GHC 25,999</p>
+                        <p class="brand">Apple</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('macbookprom2laptop')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="dellxps15">
+                        <img src="img/Dell XPS 15 - Tech Schneider.jpeg" alt="Dell XPS 15">
+                        <h3>Dell XPS 15</h3>
+                        <p class="price">GHC 22,499</p>
+                        <p class="brand">Dell</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('dellxps15')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="hpspectre">
+                        <img src="img/HP Laptop Spectre.jpeg" alt="HP Spectre x360">
+                        <h3>HP Spectre x360</h3>
+                        <p class="price">GHC 20,999</p>
+                        <p class="brand">HP</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('hpspectre')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="lenovothinkpad">
+                        <img src="img/Lenovo Thinkpad X1 .jpeg" alt="Lenovo ThinkPad X1">
+                        <h3>Lenovo ThinkPad X1</h3>
+                        <p class="price">GHC 19,999</p>
+                        <p class="brand">Lenovo</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('lenovothinkpad')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="asusrog">
+                        <img src="img/ASUS ROG STRIX B650E-I GAMING WIFI STCOM.jpeg" alt="ASUS ROG Zephyrus">
+                        <h3>ASUS ROG Zephyrus</h3>
+                        <p class="price">GHC 18,499</p>
+                        <p class="brand">ASUS</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('asusrog')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="acerswift">
+                        <img src="img/Acer Swift 3.jpeg" alt="Acer Swift 3">
+                        <h3>Acer Swift 3</h3>
+                        <p class="price">GHC 15,999</p>
+                        <p class="brand">Acer</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('acerswift')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="msistealth">
+                        <img src="img/MSI Stealth 15.jpeg" alt="MSI Stealth 15">
+                        <h3>MSI Stealth 15</h3>
+                        <p class="price">GHC 17,999</p>
+                        <p class="brand">MSI</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('msistealth')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="razerblade">
+                        <img src="img/Razer laptops Blade 18 e Blade 16 .jpeg" alt="Razer Blade 16">
+                        <h3>Razer Blade 16</h3>
+                        <p class="price">GHC 24,999</p>
+                        <p class="brand">Razer</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('razerblade')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gaming Consoles Section -->
+            <div class="product-category">
+                <h2>Gaming Consoles</h2>
+                <div class="product-grid">
+                    <div class="product-card" data-product-id="ps5">
+                        <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="PlayStation 5">
+                        <h3>PlayStation 5</h3>
+                        <p class="price">GHC 15,999</p>
+                        <p class="brand">Sony</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('ps5')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="xboxseriesx">
+                        <img src="img/The New Xbox Series X.jpeg" alt="Xbox Series X">
+                        <h3>Xbox Series X</h3>
+                        <p class="price">GHC 14,999</p>
+                        <p class="brand">Microsoft</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('xboxseriesx')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="nintendoswitch">
+                        <img src="img/Nintendo Switch Console OLED Model - Neon.jpeg" alt="Nintendo Switch OLED">
+                        <h3>Nintendo Switch OLED</h3>
+                        <p class="price">GHC 8,999</p>
+                        <p class="brand">Nintendo</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('nintendoswitch')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="ps4pro">
+                        <img src="img/Caja y PlayStation 4 Pro.jpeg" alt="PlayStation 4 Pro">
+                        <h3>PlayStation 4 Pro</h3>
+                        <p class="price">GHC 8,999</p>
+                        <p class="brand">Sony</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('ps4pro')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="xboxonex">
+                        <img src="img/Microsoft Xbox One S 500GB StandardOic.jpeg" alt="Xbox One X">
+                        <h3>Xbox One X</h3>
+                        <p class="price">GHC 7,999</p>
+                        <p class="brand">Microsoft</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('xboxonex')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accessories Section -->
+            <div class="product-category">
+                <h2>Accessories</h2>
+                <div class="product-grid">
+                    <div class="product-card" data-product-id="ankerpowercore">
+                        <img src="img/Anker PowerCore.jpeg" alt="Anker PowerCore 26800">
+                        <h3>Anker PowerCore 26800</h3>
+                        <p class="price">GHC 1,299</p>
+                        <p class="brand">Anker</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('ankerpowercore')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="xiaomipowerbank">
+                        <img src="img/Original Xiaomi Mi Power Bank.jpeg" alt="Xiaomi Mi Power Bank">
+                        <h3>Xiaomi Mi Power Bank</h3>
+                        <p class="price">GHC 899</p>
+                        <p class="brand">Xiaomi</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('xiaomipowerbank')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="apple20w">
+                        <img src="img/Apple 20W USB-C Power Adapter.jpeg" alt="Apple 20W USB-C">
+                        <h3>Apple 20W USB-C</h3>
+                        <p class="price">GHC 499</p>
+                        <p class="brand">Apple</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('apple20w')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="samsung25w">
+                        <img src="img/Samsung UK Charger 25W PD.jpeg" alt="Samsung 25W Super Fast">
+                        <h3>Samsung 25W Super Fast</h3>
+                        <p class="price">GHC 399</p>
+                        <p class="brand">Samsung</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('samsung25w')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="belkin10000">
+                        <img src="img/Belkin BoostCharge 20W Power Bank 10K with Integrated Cable in Black.jpeg" alt="Belkin 10,000mAh">
+                        <h3>Belkin 10,000mAh</h3>
+                        <p class="price">GHC 699</p>
+                        <p class="brand">Belkin</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('belkin10000')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="sonywh1000xm5">
+                        <img src="img/Sony WH-1000XM5 Noise Cancelling Wireless.jpeg" alt="Sony WH-1000XM5">
+                        <h3>Sony WH-1000XM5</h3>
+                        <p class="price">GHC 3,999</p>
+                        <p class="brand">Sony</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('sonywh1000xm5')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="airpodspro2">
+                        <img src="img/AirPods Pro 2.jpeg" alt="AirPods Pro 2">
+                        <h3>AirPods Pro 2</h3>
+                        <p class="price">GHC 3,499</p>
+                        <p class="brand">Apple</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('airpodspro2')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="bosequietcomfort">
+                        <img src="img/Bose QuietComfort 45.jpeg" alt="Bose QuietComfort 45">
+                        <h3>Bose QuietComfort 45</h3>
+                        <p class="price">GHC 3,299</p>
+                        <p class="brand">Bose</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('bosequietcomfort')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PC Components Section -->
+            <div class="product-category">
+                <h2>PC Components</h2>
+                <div class="product-grid">
+                    <div class="product-card" data-product-id="inteli9">
+                        <img src="img/Intel i9-13900K 3 GHz 24-Core LGA 1700 Processor & MSI MEG Z790 ACE E-ATX Motherboard Bundle.jpeg" alt="Intel Core i9-13900K">
+                        <h3>Intel Core i9-13900K</h3>
+                        <p class="price">GHC 12,999</p>
+                        <p class="brand">Intel</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('inteli9')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="nvidiatx4090">
+                        <img src="img/GeForce RTX 4090,.jpeg" alt="NVIDIA RTX 4090">
+                        <h3>NVIDIA RTX 4090</h3>
+                        <p class="price">GHC 24,999</p>
+                        <p class="brand">NVIDIA</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('nvidiatx4090')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="asusrogb650">
+                        <img src="img/ASUS ROG STRIX B650E-I GAMING WIFI STCOM.jpeg" alt="ASUS ROG Strix B650">
+                        <h3>ASUS ROG Strix B650</h3>
+                        <p class="price">GHC 8,999</p>
+                        <p class="brand">ASUS</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('asusrogb650')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="corsairvengeance">
+                        <img src="img/RAM CORSAIR Vengeance RGB PRO - 2x8GB.jpeg" alt="Corsair Vengeance RGB">
+                        <h3>Corsair Vengeance RGB</h3>
+                        <p class="price">GHC 4,999</p>
+                        <p class="brand">Corsair</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="addToCart('corsairvengeance')" style="border-radius: 9px;">Add to Cart</button>
+                            <a href="checkout.html" class="buy-now-btn" style="border-radius: 9px;">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Button -->
+    <div class="live-chat">
+        <button class="ai-assistant-btn" onclick="toggleAIChat()">
+            <i class="fas fa-brain"></i>
+            <span>AI Assistant</span>
+        </button>
+    </div>
+
+    <!-- AI Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="chat-header">
+            <div class="ai-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h3>OasisBot</h3>
+            <button class="close-chat" onclick="toggleAIChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai-message">
+                <p>Hi, I'm OasisBot from Oasis-Tech 👋 Your smart assistant! How can I help you today?</p>
+                <div class="quick-replies">
+                    <button onclick="handleQuickReply('browse')">Browse Products</button>
+                    <button onclick="handleQuickReply('repair')">Book a Repair</button>
+                    <button onclick="handleQuickReply('track')">Track My Order</button>
+                    <button onclick="handleQuickReply('support')">Contact Support</button>
+                    <button onclick="handleQuickReply('promotions')">View Promotions</button>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Oasis Tech</h3>
+                <p>Your one-stop shop for all tech needs in Ghana. Quality products, expert services, and unbeatable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@oasistech.com</p>
+                <p>Phone: +233 123 456 789</p>
+                <p>Address: Accra, Ghana</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Oasis Tech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart JavaScript -->
+    <script>
+        // Function to add item to cart
+        function addToCart(productId) {
+            // Get product details from the clicked card
+            const productCard = document.querySelector(`[data-product-id="${productId}"]`);
+            const productName = productCard.querySelector('h3').textContent;
+            const productPrice = parseFloat(productCard.querySelector('.price').textContent.replace('GHC ', '').replace(',', ''));
+            const productImage = productCard.querySelector('img').src;
+            const productBrand = productCard.querySelector('.brand').textContent;
+
+            // Create cart item object
+            const cartItem = {
+                id: productId,
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                brand: productBrand,
+                quantity: 1
+            };
+
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push(cartItem);
+            }
+
+            // Save updated cart to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update cart count in header
+            updateCartCount();
+
+            // Show success notification
+            showNotification('Item added to cart!');
+        }
+
+        // Function to update cart count in header
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        // Function to show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize cart count
+        updateCartCount();
+
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // AI Chat Functionality
+        function toggleAIChat() {
+            const chatWindow = document.getElementById('aiChatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Knowledge Base for AI Responses
+        const knowledgeBase = {
+            // Product Information
+            products: {
+                'iphone': {
+                    models: ['iPhone 15 Pro', 'iPhone 15', 'iPhone 14 Pro', 'iPhone 14'],
+                    prices: {
+                        'iPhone 15 Pro': 'GHC 15,000',
+                        'iPhone 15': 'GHC 12,000',
+                        'iPhone 14 Pro': 'GHC 13,000',
+                        'iPhone 14': 'GHC 10,000'
+                    },
+                    features: {
+                        'iPhone 15 Pro': 'A17 Pro chip, 48MP camera, USB-C, Dynamic Island',
+                        'iPhone 15': 'A16 chip, 48MP camera, USB-C, Dynamic Island',
+                        'iPhone 14 Pro': 'A16 chip, 48MP camera, Dynamic Island',
+                        'iPhone 14': 'A15 chip, 12MP camera, Notch'
+                    }
+                },
+                'laptop': {
+                    models: ['MacBook Pro M2', 'Dell XPS 13', 'HP Spectre x360'],
+                    prices: {
+                        'MacBook Pro M2': 'GHC 25,000',
+                        'Dell XPS 13': 'GHC 20,000',
+                        'HP Spectre x360': 'GHC 18,000'
+                    },
+                    features: {
+                        'MacBook Pro M2': 'M2 chip, 13-inch Retina display, 8GB RAM, 256GB SSD',
+                        'Dell XPS 13': 'Intel Core i7, 13.4-inch 4K display, 16GB RAM, 512GB SSD',
+                        'HP Spectre x360': 'Intel Core i7, 13.5-inch 3K display, 16GB RAM, 1TB SSD'
+                    }
+                }
+            },
+
+            // Service Information
+            services: {
+                'repair': {
+                    types: ['Screen Repair', 'Battery Replacement', 'Water Damage', 'Software Issues'],
+                    prices: {
+                        'Screen Repair': 'GHC 1,500 - 3,000',
+                        'Battery Replacement': 'GHC 800 - 1,200',
+                        'Water Damage': 'GHC 2,000 - 4,000',
+                        'Software Issues': 'GHC 500 - 1,000'
+                    },
+                    warranty: '90 days on all repairs'
+                },
+                'upgrade': {
+                    types: ['RAM Upgrade', 'Storage Upgrade', 'OS Update'],
+                    prices: {
+                        'RAM Upgrade': 'GHC 1,000 - 2,000',
+                        'Storage Upgrade': 'GHC 1,500 - 3,000',
+                        'OS Update': 'GHC 500'
+                    }
+                }
+            },
+
+            // Payment Methods
+            payments: {
+                methods: ['Mobile Money', 'Credit Card', 'Cash on Delivery'],
+                providers: {
+                    'Mobile Money': ['MTN', 'Vodafone', 'AirtelTigo'],
+                    'Credit Card': ['Visa', 'Mastercard', 'American Express'],
+                    'Cash on Delivery': ['Available in Accra and Kumasi']
+                }
+            },
+
+            // General Tech Knowledge
+            techKnowledge: {
+                'wifi': 'Wi-Fi is a wireless networking technology that allows devices to connect to the internet without physical cables.',
+                'bluetooth': 'Bluetooth is a wireless technology standard for exchanging data between devices over short distances.',
+                '5g': '5G is the fifth generation of cellular network technology, offering faster speeds and lower latency.',
+                'ai': 'Artificial Intelligence (AI) refers to systems that can perform tasks requiring human intelligence.',
+                'cloud': 'Cloud computing is the delivery of computing services over the internet.',
+                'security': 'Digital security involves protecting your devices and data from unauthorized access.'
+            }
+        };
+
+        function handleQuickReply(action) {
+            switch(action) {
+                case 'browse':
+                    showProductCategories();
+                    break;
+                case 'repair':
+                    showRepairOptions();
+                    break;
+                case 'track':
+                    showOrderTracking();
+                    break;
+                case 'support':
+                    showSupportOptions();
+                    break;
+                case 'promotions':
+                    showPromotions();
+                    break;
+            }
+        }
+
+        function showProductCategories() {
+            const message = `
+                <p>What type of products would you like to browse?</p>
+                <div class="quick-replies">
+                    <button onclick="showProductDetails('iphone')">iPhones</button>
+                    <button onclick="showProductDetails('laptop')">Laptops</button>
+                    <button onclick="showProductDetails('accessories')">Accessories</button>
+                    <button onclick="showProductDetails('gaming')">Gaming Gear</button>
+                    <button onclick="showProductDetails('all')">All Products</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showProductDetails(category) {
+            let message = '';
+            if (category === 'iphone' || category === 'laptop') {
+                const products = knowledgeBase.products[category];
+                message = `
+                    <p>Here are our ${category} options:</p>
+                    <div class="product-list">
+                        ${Object.entries(products.models).map(([model, price]) => `
+                            <div class="product-item">
+                                <h4>${model}</h4>
+                                <p>Price: ${products.prices[model]}</p>
+                                <p>Features: ${products.features[model]}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="quick-replies">
+                        <button onclick="showPaymentOptions()">How to Purchase</button>
+                        <button onclick="showWarrantyInfo()">Warranty Information</button>
+                    </div>
+                    <div class="back-to-menu">
+                        <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                    </div>
+                `;
+            } else {
+                message = `
+                    <p>Please visit our shop page to view all ${category}.</p>
+                    <div class="back-to-menu">
+                        <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                    </div>
+                `;
+            }
+            addMessage(message, 'ai');
+        }
+
+        function showRepairOptions() {
+            const message = `
+                <p>What device needs repair?</p>
+                <div class="quick-replies">
+                    <button onclick="showRepairDetails('smartphone')">Smartphone</button>
+                    <button onclick="showRepairDetails('laptop')">Laptop</button>
+                    <button onclick="showRepairDetails('other')">Other Device</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showRepairDetails(device) {
+            const services = knowledgeBase.services.repair;
+            const message = `
+                <p>Here are our repair services for ${device}:</p>
+                <div class="service-list">
+                    ${services.types.map(type => `
+                        <div class="service-item">
+                            <h4>${type}</h4>
+                            <p>Price: ${services.prices[type]}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <p>All repairs come with a ${services.warranty} warranty.</p>
+                <div class="quick-replies">
+                    <button onclick="showBookingForm()">Book Repair</button>
+                    <button onclick="showWarrantyInfo()">Warranty Details</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showOrderTracking() {
+            const message = `
+                <p>Please enter your order number to track your order.</p>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showSupportOptions() {
+            const message = `
+                <p>How would you like to contact support?</p>
+                <div class="quick-replies">
+                    <button onclick="contactSupport('phone')">Phone: +233 123 456 789</button>
+                    <button onclick="contactSupport('whatsapp')">WhatsApp: +233 123 456 789</button>
+                    <button onclick="contactSupport('email')">Email: support@oasistech.com</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showPromotions() {
+            const message = `
+                <p>Check out our current promotions!</p>
+                <div class="quick-replies">
+                    <button onclick="showPromotionDetails()">View All Promotions</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showMainMenu() {
+            const message = `
+                <p>How can I help you today?</p>
+                <div class="quick-replies">
+                    <button onclick="handleQuickReply('browse')">Browse Products</button>
+                    <button onclick="handleQuickReply('repair')">Book a Repair</button>
+                    <button onclick="handleQuickReply('track')">Track My Order</button>
+                    <button onclick="handleQuickReply('support')">Contact Support</button>
+                    <button onclick="handleQuickReply('promotions')">View Promotions</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showPaymentOptions() {
+            const message = `
+                <p>We accept the following payment methods:</p>
+                <div class="payment-list">
+                    ${Object.entries(knowledgeBase.payments.methods).map(method => `
+                        <div class="payment-item">
+                            <h4>${method}</h4>
+                            <p>Providers: ${knowledgeBase.payments.providers[method].join(', ')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showWarrantyInfo() {
+            const message = `
+                <p>Our warranty information:</p>
+                <ul>
+                    <li>New products: 1-year manufacturer warranty</li>
+                    <li>Repairs: 90-day warranty on parts and labor</li>
+                    <li>Extended warranty available for purchase</li>
+                </ul>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showBookingForm() {
+            const message = `
+                <p>Please provide the following information to book your repair:</p>
+                <div class="booking-form">
+                    <p>1. Device type and model</p>
+                    <p>2. Issue description</p>
+                    <p>3. Preferred date and time</p>
+                    <p>4. Contact information</p>
+                </div>
+                <div class="quick-replies">
+                    <button onclick="contactSupport('whatsapp')">Book via WhatsApp</button>
+                    <button onclick="contactSupport('email')">Book via Email</button>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function showPromotionDetails() {
+            const message = `
+                <p>Current promotions:</p>
+                <div class="promotion-list">
+                    <div class="promotion-item">
+                        <h4>iPhone 15 Pro</h4>
+                        <p>Get 10% off with trade-in</p>
+                    </div>
+                    <div class="promotion-item">
+                        <h4>MacBook Pro M2</h4>
+                        <p>Free AirPods with purchase</p>
+                    </div>
+                    <div class="promotion-item">
+                        <h4>All Repairs</h4>
+                        <p>20% off first repair</p>
+                    </div>
+                </div>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function navigateTo(category) {
+            window.location.href = `shop.html?category=${category}`;
+        }
+
+        function selectDevice(device) {
+            const message = `
+                <p>Please describe the issue with your ${device}.</p>
+                <div class="back-to-menu">
+                    <button onclick="showMainMenu()">🔙 Back to Menu</button>
+                </div>
+            `;
+            addMessage(message, 'ai');
+        }
+
+        function contactSupport(method) {
+            let message = '';
+            switch(method) {
+                case 'phone':
+                    message = 'Calling support at +233 123 456 789...';
+                    break;
+                case 'whatsapp':
+                    message = 'Opening WhatsApp chat...';
+                    window.open('https://wa.me/233123456789');
+                    break;
+                case 'email':
+                    message = 'Opening email client...';
+                    window.location.href = 'mailto:support@oasistech.com';
+                    break;
+            }
+            addMessage(message, 'ai');
+            setTimeout(() => showMainMenu(), 2000);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                processMessage(message);
+            }
+        }
+
+        function processMessage(message) {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai-message typing';
+            typingDiv.innerHTML = '<p>Typing...</p>';
+            document.getElementById('chatMessages').appendChild(typingDiv);
+
+            setTimeout(() => {
+                typingDiv.remove();
+                const response = generateResponse(message.toLowerCase());
+                addMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function generateResponse(message) {
+            // Conversation patterns
+            const patterns = {
+                greetings: {
+                    patterns: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
+                    responses: [
+                        "Hello! I'm OasisBot, your tech assistant. How can I help you today?",
+                        "Hi there! I'm here to help with all your tech needs. What can I do for you?",
+                        "Hey! Welcome to Oasis Tech. How may I assist you today?"
+                    ]
+                },
+                gratitude: {
+                    patterns: ['thank', 'thanks', 'appreciate'],
+                    responses: [
+                        "You're welcome! Is there anything else I can help you with?",
+                        "My pleasure! Feel free to ask if you need anything else.",
+                        "Happy to help! Let me know if you have more questions."
+                    ]
+                },
+                farewell: {
+                    patterns: ['bye', 'goodbye', 'see you', 'farewell'],
+                    responses: [
+                        "Goodbye! Feel free to return if you have more questions.",
+                        "Take care! Don't hesitate to come back if you need assistance.",
+                        "See you later! Have a great day!"
+                    ]
+                },
+                mood: {
+                    patterns: ['how are you', 'how\'s it going', 'how do you feel'],
+                    responses: [
+                        "I'm functioning perfectly and ready to help you! How can I assist you today?",
+                        "I'm doing great, thanks for asking! What can I help you with?",
+                        "I'm here and ready to serve! What would you like to know?"
+                    ]
+                },
+                identity: {
+                    patterns: ['who are you', 'what are you', 'your name'],
+                    responses: [
+                        "I'm OasisBot, your AI assistant at Oasis Tech. I can help you with product information, repairs, and tech support.",
+                        "I'm your friendly tech assistant at Oasis Tech. You can call me OasisBot!",
+                        "I'm OasisBot, here to make your tech experience better. How can I help you today?"
+                    ]
+                },
+                capabilities: {
+                    patterns: ['what can you do', 'help me', 'your features'],
+                    responses: [
+                        "I can help you with:\n• Product information and prices\n• Repair services and booking\n• Technical support\n• Payment methods\n• General tech questions\nWhat would you like to know?",
+                        "I'm here to assist with:\n• Shopping for tech products\n• Scheduling repairs\n• Answering tech questions\n• Processing payments\n• Providing support\nHow can I help you today?",
+                        "I can:\n• Show you our latest products\n• Help you book repair services\n• Answer your tech questions\n• Guide you through payments\n• Provide technical support\nWhat interests you?"
+                    ]
+                },
+                humor: {
+                    patterns: ['joke', 'funny', 'laugh'],
+                    responses: [
+                        "Why did the computer go to the doctor? Because it had a virus! 😄",
+                        "What do you call a computer that sings? A Dell! 🎵",
+                        "I'm not just a bot, I'm a byte-sized bundle of joy! 😊"
+                    ]
+                },
+                weather: {
+                    patterns: ['weather', 'temperature', 'forecast'],
+                    responses: [
+                        "I'm focused on tech, but I can tell you it's always a great day for shopping at Oasis Tech!",
+                        "While I can't check the weather, I can help you find the perfect tech to keep you comfortable indoors!",
+                        "I'm your tech assistant, but I can help you find devices that work great in any weather!"
+                    ]
+                },
+                time: {
+                    patterns: ['time', 'hour', 'schedule'],
+                    responses: [
+                        "We're open Monday to Saturday, 9 AM to 6 PM. How can I help you today?",
+                        "Our store hours are 9 AM to 6 PM, Monday through Saturday. What would you like to know?",
+                        "You can visit us between 9 AM and 6 PM, Monday to Saturday. How may I assist you?"
+                    ]
+                }
+            };
+
+            // Check for conversation patterns
+            for (const [category, data] of Object.entries(patterns)) {
+                if (data.patterns.some(pattern => message.includes(pattern))) {
+                    return data.responses[Math.floor(Math.random() * data.responses.length)];
+                }
+            }
+
+            // Check for product-related queries
+            for (const [product, info] of Object.entries(knowledgeBase.products)) {
+                if (message.includes(product)) {
+                    return `We offer several ${product} models. Would you like to know about specific models, prices, or features?`;
+                }
+            }
+
+            // Check for service-related queries
+            for (const [service, info] of Object.entries(knowledgeBase.services)) {
+                if (message.includes(service)) {
+                    return `We offer ${service} services. Would you like to know about our ${service} options, prices, or warranty?`;
+                }
+            }
+
+            // Check for payment-related queries
+            if (message.includes('payment') || message.includes('pay') || message.includes('money')) {
+                return `We accept various payment methods including ${knowledgeBase.payments.methods.join(', ')}. Would you like more details about any specific payment method?`;
+            }
+
+            // Check for tech knowledge queries
+            for (const [term, info] of Object.entries(knowledgeBase.techKnowledge)) {
+                if (message.includes(term)) {
+                    return info;
+                }
+            }
+
+            // Default response for unrecognized queries
+            return "I understand you're asking about " + message + ". I can help you with:\n• Product information and prices\n• Repair services and booking\n• Technical support\n• Payment methods\n• General tech questions\nWhat would you like to know more about?";
+        }
+
+        function addMessage(text, type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+            messageDiv.innerHTML = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Handle Enter key in input
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+
+    <style>
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #00ff00;
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .cart-icon a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #00ff00;
+            color: #000;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .add-to-cart-btn, .buy-now-btn {
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn {
+            background-color: #00ff00;
+            color: #000;
+        }
+
+        .buy-now-btn {
+            background-color: #00ffff;
+            color: #000;
+        }
+
+        .add-to-cart-btn:hover, .buy-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,255,255,0.3);
+        }
+
+        /* AI Assistant Styles */
+        .ai-assistant-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #00ffff;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .ai-assistant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .ai-assistant-btn i {
+            font-size: 1.2rem;
+        }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background-color: #000;
+            border: 2px solid #00ffff;
+            border-radius: 20px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 15px;
+            background-color: #00ffff;
+            color: #000;
+            border-radius: 18px 18px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .ai-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .ai-logo i {
+            color: #00ffff;
+            font-size: 1.5rem;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: #000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .close-chat:hover {
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin: 5px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-replies button {
+            background-color: transparent;
+            border: 1px solid #00ffff;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .quick-replies button:hover {
+            background-color: #00ffff;
+            color: #000;
+            transform: translateX(5px);
+        }
+
+        .back-to-menu {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .back-to-menu button {
+            background-color: transparent;
+            border: 1px solid #00ff00;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-menu button:hover {
+            background-color: #00ff00;
+            color: #000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-message {
+            background-color: #00ffff;
+            color: #000;
+            align-self: flex-start;
+            border-radius: 15px 15px 15px 0;
+        }
+
+        .user-message {
+            background-color: #00ff00;
+            color: #000;
+            align-self: flex-end;
+            border-radius: 15px 15px 0 15px;
+        }
+
+        .chat-input {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #00ffff;
+            background-color: #000;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #00ffff;
+            border-radius: 20px;
+            background-color: #000;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .chat-input button {
+            background-color: #00ffff;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            background-color: #00ff00;
+            transform: scale(1.1);
+        }
+
+        /* Scrollbar Styles */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #00ffff;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #00ff00;
+        }
+
+        @media screen and (max-width: 768px) {
+            .ai-chat-window {
+                width: 100%;
+                height: 100%;
+                bottom: 0;
+                right: 0;
+                border-radius: 0;
+            }
+
+            .chat-header {
+                border-radius: 0;
+            }
+        }
+    </style>
+</body>
+</html> 

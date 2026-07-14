@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Oasis Tech</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Oasis Tech</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="cart-icon">
+                        <a href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cart Content -->
+    <section class="cart-page">
+        <div class="container">
+            <h1>Your Cart</h1>
+            
+            <div class="cart-layout">
+                <!-- Cart Items Column -->
+                <div class="cart-items" id="cart-items-container">
+                    <!-- Empty cart message -->
+                    <div id="empty-cart-message" style="display: none;">
+                        <p>Your cart is empty. <a href="shop.html">Continue shopping</a></p>
+                    </div>
+
+                    <!-- Cart items will be dynamically added here -->
+                </div>
+
+                <!-- Order Summary Column -->
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal (<span id="total-items">0</span> items)</span>
+                            <span id="subtotal">GHC 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span id="shipping">GHC 50</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total">GHC 50</span>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <a href="shop.html" class="continue-shopping-btn">Continue Shopping</a>
+                        <a href="checkout.html" class="checkout-btn" id="checkout-btn">Proceed to Checkout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Chat Button -->
+    <div class="live-chat">
+        <a href="https://wa.me/233123456789" class="btn">Chat with Us</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Oasis Tech</h3>
+                <p>Your one-stop shop for all tech needs in Ghana. Quality products, expert services, and unbeatable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@oasistech.com</p>
+                <p>Phone: +233 123 456 789</p>
+                <p>Address: Accra, Ghana</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Oasis Tech. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart JavaScript -->
+    <script>
+        // Function to update quantity
+        function updateQuantity(productId, change) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = cart.find(item => item.id === productId);
+            
+            if (item) {
+                item.quantity += change;
+                
+                // Remove item if quantity is 0 or less
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                location.reload(); // Reload the page
+            }
+        }
+
+        // Function to remove item from cart
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            location.reload(); // Reload the page
+        }
+
+        // Function to update cart count in header
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        // Function to display cart items
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItems = document.getElementById('cart-items-container');
+            const cartTotal = document.getElementById('total');
+            const emptyCart = document.getElementById('empty-cart-message');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalItemsElement = document.getElementById('total-items');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '';
+                emptyCart.style.display = 'block';
+                cartTotal.textContent = 'GHC 0';
+                subtotalElement.textContent = 'GHC 0';
+                totalItemsElement.textContent = '0';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            checkoutBtn.style.display = 'block';
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            let totalItems = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                totalItems += item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="item-info">
+                        <div class="item-details">
+                            <h3>${item.name}</h3>
+                            <p class="brand">${item.brand}</p>
+                            <p class="price">GHC ${item.price.toLocaleString()}</p>
+                        </div>
+                        <div class="item-actions">
+                            <div class="quantity-controls">
+                                <button onclick="updateQuantity('${item.id}', -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.id}', 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart('${item.id}')">Remove</button>
+                        </div>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            const shipping = total > 5000 ? 0 : 50;
+            const totalWithShipping = total + shipping;
+            
+            // Update all cart-related elements
+            subtotalElement.textContent = `GHC ${total.toLocaleString()}`;
+            totalItemsElement.textContent = totalItems;
+            document.getElementById('shipping').textContent = `GHC ${shipping}`;
+            cartTotal.textContent = `GHC ${totalWithShipping.toLocaleString()}`;
+        }
+
+        // Initialize cart display
+        displayCart();
+        updateCartCount();
+    </script>
+</body>
+</html> 
